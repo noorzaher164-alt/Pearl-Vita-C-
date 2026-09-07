@@ -82,7 +82,7 @@ export default function StudentPage({ initialPin, onPlayGame, onJoinLive, onBack
   };
 
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: 24 }}>
+    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: 24, background: isDark ? undefined : '#f5f7ff' }}>
       <div style={{ position: 'fixed', top: '8%', left: '6%', fontSize: 60, opacity: 0.07, animation: 'spin 20s linear infinite' }}>⚛️</div>
       <div style={{ position: 'fixed', bottom: '10%', right: '8%', fontSize: 50, opacity: 0.07, animation: 'spin 15s linear infinite reverse' }}>🧪</div>
 
@@ -167,7 +167,7 @@ export default function StudentPage({ initialPin, onPlayGame, onJoinLive, onBack
             style={{
               width: '100%', marginTop: 14,
               background: canJoin ? 'linear-gradient(135deg, #c084fc, #a78bfa, #7dd3fc)' : (isDark ? 'rgba(255,255,255,0.1)' : '#ede9fe'),
-              color: 'white', border: 'none', borderRadius: 14, padding: '16px',
+              color: canJoin ? 'white' : (isDark ? 'rgba(255,255,255,0.4)' : '#7c3aed'), border: 'none', borderRadius: 14, padding: '16px',
               fontSize: 18, fontWeight: 700, cursor: canJoin ? 'pointer' : 'default',
               fontFamily: 'inherit', boxShadow: canJoin ? '0 4px 20px rgba(192,132,252,0.4)' : 'none',
               transition: 'all 0.3s',

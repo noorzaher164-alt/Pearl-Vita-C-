@@ -571,7 +571,10 @@ export default function StudentGamePage({ pin, nickname, onFinish, onBack }: Pro
       if (timerIntervalRef.current) { clearInterval(timerIntervalRef.current); timerIntervalRef.current = null; }
       return;
     }
-    const totalTime = session.questions[session.currentQuestion]?.timeSeconds || 20;
+    const questionsArr: LiveQuestion[] = Array.isArray(session.questions)
+      ? session.questions
+      : Object.values(session.questions ?? {});
+    const totalTime = questionsArr[session.currentQuestion]?.timeSeconds || 20;
     const questionStartedAt = session.questionStartedAt;
     const compute = () => Math.max(0, totalTime - Math.floor((Date.now() - questionStartedAt) / 1000));
     setStudentTimer(compute());
@@ -629,7 +632,10 @@ export default function StudentGamePage({ pin, nickname, onFinish, onBack }: Pro
   const handleAnswer = useCallback(async (choiceIdx: number) => {
     const s = sessionRef.current;
     if (!s || myAnswers[s.currentQuestion] !== undefined) return;
-    const q = s.questions?.[s.currentQuestion];
+    const questionsArr: LiveQuestion[] = Array.isArray(s.questions)
+      ? s.questions
+      : Object.values(s.questions ?? {});
+    const q = questionsArr[s.currentQuestion];
     if (!q) return;
     const isCorrect = choiceIdx === q.correctIndex;
     const newStreak = isCorrect ? myStreak + 1 : 0;
@@ -638,7 +644,11 @@ export default function StudentGamePage({ pin, nickname, onFinish, onBack }: Pro
     setMyAnswers(prev => ({ ...prev, [s.currentQuestion]: choiceIdx }));
     setMyScore(newScore);
     setMyStreak(newStreak);
-    await submitAnswer(pin, nickname, s.currentQuestion, choiceIdx, newScore, newStreak);
+    try {
+      await submitAnswer(pin, nickname, s.currentQuestion, choiceIdx, newScore, newStreak);
+    } catch {
+      // Network error — answer already recorded locally; server will catch up on next poll
+    }
   }, [myAnswers, myScore, myStreak, pin, nickname]);
 
   if (connFailed) {

@@ -8,11 +8,14 @@ const CORS = {
 
 function deepMerge(target, source) {
   if (typeof source !== 'object' || source === null) return source;
+  // Never merge into arrays — replace them outright
+  if (Array.isArray(target) || Array.isArray(source)) return source;
   const result = { ...target };
   for (const key of Object.keys(source)) {
     if (
       typeof source[key] === 'object' && source[key] !== null &&
-      typeof target[key] === 'object' && target[key] !== null
+      typeof target[key] === 'object' && target[key] !== null &&
+      !Array.isArray(source[key]) && !Array.isArray(target[key])
     ) {
       result[key] = deepMerge(target[key], source[key]);
     } else {
