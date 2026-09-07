@@ -34,7 +34,7 @@ export interface LiveSession {
   students: Record<string, StudentSlot>;
 }
 
-const FN = '/.netlify/functions/session';
+const FN = '/api/session';
 
 // ── Teacher API ───────────────────────────────────────────────────────────────
 

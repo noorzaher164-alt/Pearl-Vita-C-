@@ -1,6 +1,6 @@
 // Client-side auth module — no password ever stored here.
 // Token is stored in sessionStorage (cleared when the tab/browser closes).
-// The actual password check happens in /.netlify/functions/admin-auth.
+// The actual password check happens in /api/admin-auth.
 
 const SESSION_KEY = 'chem_session_token';
 const SESSION_DAY_KEY = 'chem_session_day';
@@ -25,7 +25,7 @@ export function clearAuth() {
 
 export async function login(password: string): Promise<{ ok: boolean; error?: string }> {
   try {
-    const res = await fetch('/.netlify/functions/admin-auth', {
+    const res = await fetch('/api/admin-auth', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ password }),
